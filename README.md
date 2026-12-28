@@ -17,15 +17,16 @@ npm run dev    # 確認用のサーバーを起動する。保存するとすぐ
 
 | 直したいもの | ファイル |
 |---|---|
-| 名前、GitHub、メール、CV | `src/data/site.ts` |
+| 名前、フッターの GitHub、CV の PDF | `src/data/site.ts` |
 | トップの自己紹介 | `src/pages/index.astro` |
 | News | `src/content/news/` に `.md` を足す。1ファイルが1ページになる（書き方は下） |
 | 研究 | `src/content/research/` に `.md` を足す。`thumb` に書いた画像が一覧に出る |
-| 論文 | `src/data/publications.ts` |
-| 発表 | `src/data/presentations.ts` |
-| 学歴、経歴、助成金、スキル | `src/data/cv.ts` |
+| 論文 | `src/content/publications/` に `.md` を足す |
+| 発表 | `src/content/presentations/` に `.md` を足す |
+| 学歴、経歴、助成金、スキル、所属学会 | `src/content/cv/` に `.md` を足す |
+| 連絡先 | `src/content/contact/` に `.md` を足す |
 | 備忘録 | `src/content/notes/` に `.md` を足す。タグと検索での絞り込みは自動で付く |
-| 自作サイトの一覧 | `src/data/projects.ts` |
+| 自作サイトの一覧（Notes の横） | `src/content/tools/` に `.md` を足す |
 | 自作の HTML ページ | `public/` にフォルダごと入れる |
 | 色と文字の大きさ | `src/styles/global.css` |
 | 書体 | `fonts.mjs` |
@@ -38,7 +39,71 @@ npm run dev    # 確認用のサーバーを起動する。保存するとすぐ
 | 研究ページの星団の図 | `src/scripts/cluster.ts` |
 | 研究ページのガスの図 | `src/scripts/gas.ts` |
 
-## News を足す
+## 内容を足す、消す
+
+どのページも、`src/content/` の中の `.md` 1つが1件です。ファイルを足して push すると載り、消して push すると消えます。並び順と見出しは自動で付きます。1件もなくなった見出しは出ません。
+
+- `draft: true` と書くと、手元の画面だけに出ます。
+- 値の中に `: `（コロンと空白）があるときは、値全体を `"` で囲みます。
+- 必要な項目を書き忘れるとビルドが止まり、公開中のサイトは前のまま残ります。
+- ページは別々です。同じ発表を News と Presentations の両方に載せているときは、両方のファイルを消します。
+
+### 論文 `src/content/publications/`
+
+```md
+---
+title: 論文の題名
+authors: Ishimoto, T., et al.
+date: 2027-05
+venue: ApJ, 999, 1
+url: https://doi.org/...
+---
+```
+
+準備中の論文は `date` と `venue` の代わりに `inPrep: true` と書きます。`url` は省けます。
+
+### 発表 `src/content/presentations/`
+
+```md
+---
+title: 発表の題名
+date: 2027-03-15
+kind: Oral
+event: 研究会の名前
+place: Tokyo, Japan
+url: https://...
+---
+```
+
+`kind` は `Oral`、`Poster`、`Seminar` のどれかです。`url` は省けます。
+
+### CV `src/content/cv/`
+
+```md
+---
+section: grants
+title: 助成金の名前
+date: 2027-04
+period: April 2027 to March 2029
+---
+
+ここに説明を書きます。
+```
+
+`section` は `education`、`experience`、`grants`、`outreach`、`skills`、`membership` のどれかです。画面に出るのは `period` で、`date` は並べる順番（新しいものが上）だけに使います。`skills` と `membership` では、どちらも要りません。順番を決めたいときは `order: 1` のように書きます。
+
+### 連絡先 `src/content/contact/`
+
+```md
+---
+title: Email
+order: 3
+---
+
+[name@example.com](mailto:name@example.com)
+```
+
+### News `src/content/news/`
 
 `src/content/news/2027-01-example.md` のような名前でファイルを作ります。ファイル名がそのままURLになるので、英数字とハイフンで付けます。
 

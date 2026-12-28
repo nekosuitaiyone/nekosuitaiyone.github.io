@@ -1,13 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site } from '../data/site';
+import { getEntriesWithBody } from '../data/entries';
+const items = await getEntriesWithBody('contact');
 ---
 <Base title="Contact" heading="Contact" description="How to reach Takuma Ishimoto.">
   <div class="page">
     <ul class="plain entries">
-      {site.email && <li><p class="when">Email</p><p class="what"><a href={`mailto:${site.email}`}>{site.email}</a></p></li>}
-      <li><p class="when">Affiliation</p><p class="what">SOKENDAI (The Graduate University for Advanced Studies), Japan</p></li>
-      <li><p class="when">GitHub</p><p class="what"><a href={site.github}>{site.github.replace('https://', '')}</a></p></li>
+      {items.map((c) => <li><p class="when">{c.title}</p><div class="what"><c.Content /></div></li>)}
     </ul>
   </div>
 </Base>

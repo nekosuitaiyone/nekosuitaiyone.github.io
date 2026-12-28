@@ -1,8 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getNotes } from '../../data/notes';
-import { projects } from '../../data/projects';
+import { getEntriesWithBody } from '../../data/entries';
 const notes = await getNotes();
+const tools = await getEntriesWithBody('tools');
 const iso = (d: Date) => d.toISOString().slice(0, 10);
 const years = [...new Set(notes.map((n) => iso(n.data.date).slice(0, 4)))];
 const count = new Map<string, number>();
@@ -39,14 +40,14 @@ const day = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'n
       ))}
       <p class="none" role="status" hidden>No notes match. <button type="button" data-clear>Show all notes</button></p>
     </div>
-    <aside>
+    {tools.length > 0 && <aside>
       <h2>Tools</h2>
       <ul class="plain">
-        {projects.map((p) => (
-          <li><a class="tool" href={p.url}>{p.name}</a><p>{p.description}</p>{p.source && <p><a href={p.source}>Source code</a></p>}</li>
+        {tools.map((p) => (
+          <li><a class="tool" href={p.url}>{p.title}</a><p.Content />{p.source && <p><a href={p.source}>Source code</a></p>}</li>
         ))}
       </ul>
-    </aside>
+    </aside>}
   </div>
 </Base>
 <script>import '../../scripts/notes';</script>
@@ -82,7 +83,7 @@ const day = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'n
   aside h2 { font-size: 1.5rem; padding-bottom: 0.4rem; border-bottom: 2px solid var(--ink); }
   aside li { padding: 0.9rem 0; }
   aside li + li { border-top: 1px solid var(--line); }
-  aside p { margin: 0.25rem 0 0; line-height: 1.45; }
+  aside :global(p) { margin: 0.25rem 0 0; line-height: 1.45; }
   .tool { font-size: 1.3125rem; font-weight: 700; text-decoration: none; }
   .tool:hover { text-decoration: underline; }
   @media (max-width: 68rem) { .layout { grid-template-columns: minmax(0, 1fr); } }

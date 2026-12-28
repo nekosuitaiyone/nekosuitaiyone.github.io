@@ -1,17 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
-import { papers, inPrep } from '../data/publications';
+import { getEntries } from '../data/entries';
+const all = (await getEntries('publications')).map((p) => p.data);
+const inPrep = all.filter((p) => p.inPrep), papers = all.filter((p) => !p.inPrep);
 ---
 <Base title="Publications" heading="Publications" description="Papers by Takuma Ishimoto.">
   <div class="page">
-    <section class="sec">
+    {all.length > 0 && <section class="sec">
       <h2>Papers</h2>
       <ul class="plain entries">
-        {inPrep.map((p) => <li><p class="when">First author</p><div><p class="what">{p.authors} (in prep.)</p><p>{p.topic}</p></div></li>)}
+        {inPrep.map((p) => <li><p class="when">First author</p><div><p class="what">{p.authors} (in prep.)</p><p>{p.title}</p></div></li>)}
         {papers.map((p) => (
-          <li><p class="when">{p.year}<br />{p.venue}</p><div><p class="what">{p.url ? <a href={p.url}>{p.title}</a> : p.title}</p><p>{p.authors}</p></div></li>
+          <li><p class="when">{p.date?.slice(0, 4)}<br />{p.venue}</p><div><p class="what">{p.url ? <a href={p.url}>{p.title}</a> : p.title}</p><p>{p.authors}</p></div></li>
         ))}
       </ul>
-    </section>
+    </section>}
   </div>
 </Base>

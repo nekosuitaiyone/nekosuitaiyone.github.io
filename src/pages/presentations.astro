@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Dated from '../components/Dated.astro';
-import { presentations } from '../data/presentations';
+import { getEntries } from '../data/entries';
+const presentations = (await getEntries('presentations')).map((p) => p.data);
 const years = [...new Set(presentations.map((p) => p.date.slice(0, 4)))];
 ---
 <Base title="Presentations" heading="Presentations" description="Talks and posters by Takuma Ishimoto.">

@@ -1,28 +1,28 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
-import { education, experience, grants, outreach, skills, memberships } from '../data/cv';
-const blocks = [['Education', education], ['Research experience', experience], ['Grants and awards', grants], ['Outreach', outreach]] as const;
+import { getEntriesWithBody } from '../data/entries';
+const all = await getEntriesWithBody('cv');
+// 見出しの順番。1件もない見出しは出ない
+const sections = ([['education', 'Education'], ['experience', 'Research experience'], ['grants', 'Grants and awards'], ['outreach', 'Outreach'], ['skills', 'Skills'], ['membership', 'Membership']] as const)
+  .map(([key, name]) => ({ key, name, list: all.filter((e) => e.section === key) }))
+  .filter((s) => s.list.length > 0);
 ---
 <Base title="CV" heading="CV" description="Curriculum vitae of Takuma Ishimoto.">
   <div class="page">
     {site.cv && <p><a class="button" href={site.cv}>Download the PDF</a></p>}
-    {blocks.filter(([, list]) => list.length > 0).map(([name, list]) => (
+    {sections.map(({ key, name, list }) => (
       <section class="sec">
         <h2>{name}</h2>
         <ul class="plain entries">
-          {list.map((e) => <li><p class="when">{e.period}</p><div><p class="what">{e.title}</p><p>{e.detail}</p></div></li>)}
+          {list.map((e) => {
+            if (key === 'membership') return <li class="wide"><div><p>{e.title}</p><e.Content /></div></li>;
+            if (key === 'skills') return <li><p class="when">{e.title}</p><div><e.Content /></div></li>;
+            return <li><p class="when">{e.period}</p><div><p class="what">{e.title}</p><e.Content /></div></li>;
+          })}
         </ul>
       </section>
     ))}
-    <section class="sec">
-      <h2>Skills</h2>
-      <ul class="plain entries">{skills.map((s) => <li><p class="when">{s.name}</p><p>{s.items}</p></li>)}</ul>
-    </section>
-    <section class="sec">
-      <h2>Membership</h2>
-      <ul class="plain entries">{memberships.map((m) => <li class="wide"><p>{m}</p></li>)}</ul>
-    </section>
   </div>
 </Base>
 <style>.entries > .wide { grid-template-columns: minmax(0, 1fr); }</style>

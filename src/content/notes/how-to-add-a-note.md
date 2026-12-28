@@ -51,4 +51,4 @@ public/tools/my-page/index.html  →  /tools/my-page/
 
 手元の確認画面で見るときは、`/tools/my-page/index.html` のようにファイル名まで入れます。公開後は `/tools/my-page/` で開けます。
 
-`src/data/projects.ts` に1件足すと、Notes のページの Tools にも並びます。
+`src/content/tools/` に `.md` を1つ足すと、Notes のページの Tools にも並びます。
