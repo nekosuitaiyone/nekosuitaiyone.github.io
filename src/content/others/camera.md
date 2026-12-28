@@ -1,6 +1,6 @@
 ---
-title: Photography
-order: 2
+title: Camera
+order: 3
 ---
 
-I enjoy taking photos with my mirrorless camera.
+- Mirrorless camera

@@ -19,6 +19,8 @@ const items = await getEntriesWithBody('others');
 </Base>
 <style>
   .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); gap: 1.5rem clamp(2rem, 4vw, 4rem); align-items: start; padding-top: 1.25rem; }
+  .prose > :global(:first-child) { margin-top: 0; }
+  .prose :global(ul) { padding-inline-start: 1.25rem; }
   .row > img { display: block; width: auto; max-width: 100%; height: auto; max-height: 26rem; border-radius: 4px; }
   @media (max-width: 56.25rem) { .row { grid-template-columns: minmax(0, 1fr); } }
 </style>
