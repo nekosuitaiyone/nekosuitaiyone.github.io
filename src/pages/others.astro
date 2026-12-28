@@ -9,9 +9,11 @@ const items = await getEntriesWithBody('others');
     {items.map((o) => (
       <section class="sec" lang={o.lang}>
         <h2>{o.title}</h2>
-        <div class="row">
+        <div class:list={['row', { many: o.photos.length > 1 }]}>
           <div class="prose" lang={o.lang}><o.Content /></div>
-          {o.photo && <Image src={o.photo} alt={o.alt} widths={[480, 960]} sizes="(max-width: 56.25rem) 100vw, 30rem" />}
+          {o.photos.length > 0 && (
+            <div class="photos">{o.photos.map((p) => <Image src={p.src} alt={p.alt} widths={[480, 960]} sizes="(max-width: 56.25rem) 100vw, 30rem" />)}</div>
+          )}
         </div>
       </section>
     ))}
@@ -21,6 +23,11 @@ const items = await getEntriesWithBody('others');
   .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); gap: 1.5rem clamp(2rem, 4vw, 4rem); align-items: start; padding-top: 1.25rem; }
   .prose > :global(:first-child) { margin-top: 0; }
   .prose :global(ul) { padding-inline-start: 1.25rem; }
-  .row > img { display: block; width: auto; max-width: 100%; height: auto; max-height: 26rem; border-radius: 4px; }
+  .photos img { display: block; width: auto; max-width: 100%; height: auto; max-height: 26rem; border-radius: 4px; }
+  /* 2枚以上のときは、文章の下に高さをそろえて並べる */
+  .many { grid-template-columns: minmax(0, 1fr); }
+  .many .photos { display: flex; flex-wrap: wrap; gap: 1rem; }
+  .many .photos img { height: 18rem; }
   @media (max-width: 56.25rem) { .row { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 40rem) { .many .photos img { height: auto; } }
 </style>

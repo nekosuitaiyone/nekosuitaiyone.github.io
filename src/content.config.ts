@@ -99,8 +99,8 @@ const others = defineCollection({
   loader: files('others'),
   schema: ({ image }) => z.object({
     title: z.string(),
-    photo: image().optional(), // 同じフォルダに置いて ./名前.jpg と書く
-    alt: z.string().default(''), // 写真に何が写っているか。画面を見られない人のための説明
+    // 写真。何枚でもよい。src は同じフォルダに置いて ./名前.jpg、alt は何が写っているか（画面を見られない人のための説明）
+    photos: z.array(z.object({ src: image(), alt: z.string() })).default([]),
     lang: z.enum(['ja', 'en']).default('en'),
     order,
     draft,

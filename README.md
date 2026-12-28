@@ -109,15 +109,16 @@ order: 3
 ```md
 ---
 title: Coffee
-photo: ./coffee.jpg
-alt: A cup of coffee on my desk
+photos:
+  - src: ./coffee.jpg
+    alt: A cup of coffee on my desk
 order: 1
 ---
 
 ここに文章を書きます。
 ```
 
-`photo` は省けます。写真は同じフォルダに置きます。日本語で書くときは `lang: ja` を足します。スマホの写真には撮影場所が記録されていることがあり、GitHub に push した元の写真からは誰でも読めます。位置情報を消してから置きます。
+`photos` は省けます。写真は同じフォルダに置き、何枚でも並べられます。日本語で書くときは `lang: ja` を足します。スマホの写真には撮影場所が記録されていることがあり、GitHub に push した元の写真からは誰でも読めます。位置情報を消してから置きます。
 
 ### News `src/content/news/`
 
