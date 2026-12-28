@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import Dated from '../../components/Dated.astro';
+import { getNews } from '../../data/news';
+const items = await getNews();
+const years = [...new Set(items.map((n) => n.data.date.slice(0, 4)))];
+---
+<Base title="News" heading="News" description="News from Takuma Ishimoto.">
+  <div class="page">
+    {years.map((y) => (
+      <section class="sec">
+        <h2>{y}</h2>
+        <ul class="plain entries">
+          {items.filter((n) => n.data.date.startsWith(y)).map((n) => (
+            <li><p class="when"><Dated date={n.data.date} short /></p><p class="what"><a href={`/news/${n.id}/`}>{n.data.title}</a></p></li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>

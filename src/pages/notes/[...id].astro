@@ -1,0 +1,21 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getNotes, formatDate } from '../../data/notes';
+export async function getStaticPaths() {
+  return (await getNotes()).map((note) => ({ params: { id: note.id }, props: { note } }));
+}
+const { note } = Astro.props;
+const { Content } = await render(note);
+const { title, summary, date, tags, lang } = note.data;
+---
+<Base title={title} description={summary ?? title} lang={lang}>
+  <article class="page">
+    <header class="title"><h1>{title}</h1><p lang="en"><time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>{tags.length > 0 && <span class="tags">{tags.join(', ')}</span>}</p></header>
+    <div class="prose" lang={lang}><Content /></div>
+  </article>
+</Base>
+<style>
+  h1 { font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem); line-height: 1.35; }
+  .tags { margin-inline-start: 1.5rem; }
+</style>

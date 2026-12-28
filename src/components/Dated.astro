@@ -1,0 +1,7 @@
+---
+// short を付けると年を省く（年の見出しの下に並べるとき用）
+interface Props { date: string; short?: boolean }
+const { date, short = false } = Astro.props;
+const text = new Date(date).toLocaleDateString('en-US', { year: short ? undefined : 'numeric', month: 'long', day: date.length > 7 ? 'numeric' : undefined, timeZone: 'UTC' });
+---
+<time datetime={date}>{text}</time>

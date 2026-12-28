@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Dated from '../components/Dated.astro';
+import { presentations } from '../data/presentations';
+const years = [...new Set(presentations.map((p) => p.date.slice(0, 4)))];
+---
+<Base title="Presentations" heading="Presentations" description="Talks and posters by Takuma Ishimoto.">
+  <div class="page">
+    {years.map((y) => (
+      <section class="sec">
+        <h2>{y}</h2>
+        <ul class="plain entries">
+          {presentations.filter((p) => p.date.startsWith(y)).map((p) => (
+            <li>
+              <p class="when"><Dated date={p.date} short /><br /><strong>{p.kind}</strong></p>
+              <div>
+                <p class="what">{p.title.replaceAll('–', '–\u2060')}</p>
+                <p>{p.url ? <a href={p.url}>{p.event}</a> : p.event}</p>
+                <p class="where">{p.place}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>

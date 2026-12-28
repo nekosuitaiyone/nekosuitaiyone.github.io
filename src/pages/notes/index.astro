@@ -1,0 +1,96 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getNotes } from '../../data/notes';
+import { projects } from '../../data/projects';
+const notes = await getNotes();
+const iso = (d: Date) => d.toISOString().slice(0, 10);
+const years = [...new Set(notes.map((n) => iso(n.data.date).slice(0, 4)))];
+const count = new Map<string, number>();
+notes.forEach((n) => n.data.tags.forEach((t) => count.set(t, (count.get(t) ?? 0) + 1)));
+const tags = [...count].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+const day = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+---
+<Base title="Notes" heading="Notes" intro="Things I want to remember and small tools I made. Most notes are in Japanese." description="Notes and small tools by Takuma Ishimoto. Most notes are in Japanese.">
+  <div class="page layout" data-notes>
+    <div class="index">
+      <div class="find" role="search">
+        <input type="search" aria-label="Search notes" placeholder="Search notes" autocomplete="off" />
+        <div class="tags" role="group" aria-label="Filter by tag">
+          <button type="button" data-tag="" aria-pressed="true"><b>All</b><span>{notes.length}</span></button>
+          {tags.map(([t, n]) => <button type="button" data-tag={t} aria-pressed="false"><b>{t}</b><span>{n}</span></button>)}
+        </div>
+      </div>
+      {years.map((y) => (
+        <section class="year">
+          <h2>{y}</h2>
+          <ul class="plain">
+            {notes.filter((n) => iso(n.data.date).startsWith(y)).map((n) => (
+              <li data-tags={JSON.stringify(n.data.tags)}>
+                <time datetime={iso(n.data.date)}>{day(n.data.date)}</time>
+                <div lang={n.data.lang}>
+                  <a href={`/notes/${n.id}/`}>{n.data.title}</a>{n.data.draft && ' (draft)'}
+                  {n.data.summary && <p>{n.data.summary}</p>}
+                </div>
+                <span class="on">{n.data.tags.join(', ')}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      <p class="none" role="status" hidden>No notes match. <button type="button" data-clear>Show all notes</button></p>
+    </div>
+    <aside>
+      <h2>Tools</h2>
+      <ul class="plain">
+        {projects.map((p) => (
+          <li><a class="tool" href={p.url}>{p.name}</a><p>{p.description}</p>{p.source && <p><a href={p.source}>Source code</a></p>}</li>
+        ))}
+      </ul>
+    </aside>
+  </div>
+</Base>
+<script>import '../../scripts/notes';</script>
+<style>
+  .layout { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 3rem clamp(2.5rem, 5vw, 5rem); align-items: start; }
+  .find { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 2rem; }
+  input { font: inherit; color: inherit; width: 17rem; max-width: 100%; min-height: 2.75rem; padding: 0.25rem 0; border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; background: none; }
+  input::placeholder { color: var(--ink-soft); opacity: 1; }
+  .tags { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+  .tags button { border: 0; padding: 0; background: none; color: var(--ink-soft); gap: 0.3rem; font-size: 1.125rem; }
+  .tags button span { font-size: 0.875rem; }
+  .tags button:hover { color: var(--ink); }
+  .tags button[aria-pressed='true'] { color: var(--ink); }
+  .tags b { font-weight: 400; }
+  .tags [aria-pressed='true'] b { font-weight: 700; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.35em; }
+
+  /* 年は大きな数字で左に置き、その年のノートを読む間は画面に残る */
+  .year { display: grid; grid-template-columns: 9rem minmax(0, 1fr); margin-top: 2.25rem; }
+  .year h2 { position: sticky; top: 1rem; align-self: start; font-size: 3.5rem; font-weight: 400; line-height: 1; letter-spacing: -0.02em; color: var(--blue); padding-top: 0.75rem; }
+  .year ul { border-top: 2px solid var(--ink); }
+  .year li { position: relative; display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) auto; gap: 0 1.25rem; padding: 0.95rem 0 1rem; align-items: baseline; }
+  .year li + li { border-top: 1px solid var(--line); }
+  .year li a { font-size: 1.3125rem; font-weight: 700; line-height: 1.4; color: var(--ink); text-decoration: none; }
+  .year li a::after { content: ''; position: absolute; inset: 0; } /* 行のどこを押しても開く */
+  .year li:hover a { color: var(--blue); text-decoration: underline; text-decoration-thickness: 2px; }
+  .year li:hover time { color: var(--blue); }
+  .year li p { margin: 0.2rem 0 0; color: var(--ink-soft); font-size: 1rem; line-height: 1.6; }
+  time, .on { color: var(--ink-soft); font-size: 1.0625rem; }
+  [hidden] { display: none !important; }
+  .none { margin-top: 2.25rem; } .none button { margin-inline-start: 0.75rem; }
+
+  aside { font-size: 1.0625rem; padding-top: 0.2rem; }
+  aside h2 { font-size: 1.5rem; padding-bottom: 0.4rem; border-bottom: 2px solid var(--ink); }
+  aside li { padding: 0.9rem 0; }
+  aside li + li { border-top: 1px solid var(--line); }
+  aside p { margin: 0.25rem 0 0; line-height: 1.45; }
+  .tool { font-size: 1.3125rem; font-weight: 700; text-decoration: none; }
+  .tool:hover { text-decoration: underline; }
+  @media (max-width: 68rem) { .layout { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 48rem) {
+    .year { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+    .year h2 { position: static; padding: 0; font-size: 2.75rem; }
+    .year li { grid-template-columns: minmax(0, 1fr) auto; }
+    .year li div { grid-column: 1 / -1; grid-row: 2; }
+    input { width: 100%; }
+  }
+</style>

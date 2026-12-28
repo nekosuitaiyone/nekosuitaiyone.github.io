@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { papers, inPrep } from '../data/publications';
+---
+<Base title="Publications" heading="Publications" description="Papers by Takuma Ishimoto.">
+  <div class="page">
+    <section class="sec">
+      <h2>Papers</h2>
+      <ul class="plain entries">
+        {inPrep.map((p) => <li><p class="when">First author</p><div><p class="what">{p.authors} (in prep.)</p><p>{p.topic}</p></div></li>)}
+        {papers.map((p) => (
+          <li><p class="when">{p.year}<br />{p.venue}</p><div><p class="what">{p.url ? <a href={p.url}>{p.title}</a> : p.title}</p><p>{p.authors}</p></div></li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</Base>

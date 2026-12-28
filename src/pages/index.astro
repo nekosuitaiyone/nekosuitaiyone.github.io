@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base home>
+  <div class="who">
+    <h1>{site.name} <span lang="ja">{site.nameJa}</span></h1>
+    <p class="lead">I study how galaxies form and evolve.</p>
+    <p>I am a master’s student in astronomy at SOKENDAI in Japan. I work on globular clusters with images from the Subaru Telescope. These clusters are old. They were there when the Milky Way merged with smaller galaxies.</p>
+    <p>I studied physics at Shizuoka University. There I used ALMA to look at the dense gas that forms stars in NGC 1068.</p>
+  </div>
+</Base>
+<script>
+  // レンズは、ページを出し終えて手が空いてから読み込む
+  const go = () => { import('../scripts/lens'); };
+  const idle = () => { if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 1500 }); else setTimeout(go, 200); };
+  if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
+</script>
+
+<style is:global>
+  body.home { background: var(--night); }
+  .home .scene { flex: 1; display: flex; flex-direction: column; }
+  .home .sky { --fade: 0; --lens-x: 0.77; --lens-y: 0.585; }
+  .home .photo { background: url(data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAwBACdASoYAA8APu1mq04ppaQiMAgBMB2JYwABHxusThd0+g/gtusIbgAA/v5uFdUlvGfEXP+idCzoMzNW+ULLAIE+7Dc0MRCDs+ZPtsJ4xBgwVTn8B/OahLdMaNOcLRG2gAAA) 0 0 / 100% 100%; } /* 画像が届くまでの、ごく小さなぼけた銀河 */
+  .home .sky img { --w: max(100cqw, 160cqh); width: var(--w); left: calc((100cqw - var(--w)) * 0.62); top: 0; }
+  @media (min-width: 60.01rem) { .home .scene { min-height: 57rem; } }
+  .who { padding: 10rem 0 0 var(--gutter); max-width: calc(var(--gutter) + 27rem); text-shadow: 0 0 0.75rem var(--night), 0 0 0.25rem var(--night); }
+  .who h1 { font-size: clamp(2.75rem, 2rem + 2.2vw, 4rem); line-height: 1.05; margin-bottom: 1.5rem; white-space: nowrap; }
+  .who h1 span { display: block; font-size: 1.25rem; font-weight: 400; letter-spacing: 0.08em; margin-top: 0.75rem; }
+  .who .lead { font-size: 1.75rem; line-height: 1.3; margin-bottom: 0.9rem; }
+  .who p { margin-bottom: 0.8em; }
+  .who { position: relative; z-index: 3; pointer-events: none; }
+  .who > * { pointer-events: auto; width: fit-content; }
+
+  .lens { position: absolute; left: 0; top: 0; z-index: 2; width: 13rem; height: 13rem; padding: 0; min-height: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: grab; touch-action: none; visibility: hidden; opacity: 0; transition: opacity 250ms; -webkit-tap-highlight-color: transparent; }
+  .lens:hover { background: none; }
+  .lens:active { cursor: grabbing; scale: none; }
+  .lens-on .lens { visibility: visible; opacity: 1; }
+  .lens canvas { position: absolute; left: 50%; top: 50%; translate: -50% -50%; pointer-events: none; }
+  .lens span { position: absolute; top: calc(100% + 0.5rem); left: 50%; translate: -50% 0; white-space: nowrap; font-size: 1.0625rem; text-shadow: 0 0 0.5rem var(--night), 0 0 0.2rem var(--night); transition: opacity 300ms; pointer-events: none; }
+  .moved .lens span { opacity: 0; }
+  .home :focus-visible { outline-color: #fff; }
+  .home .site-foot { color: #d5daea; margin-top: 1rem; padding-block: 0.75rem 1.25rem; justify-content: flex-start; }
+  .home .site-foot a { color: inherit; }
+
+  @media (min-width: 60.01rem) and (max-width: 74rem) { .home .site-foot { flex-direction: column; align-items: flex-start; gap: 0; } }
+  @media (max-width: 80rem) { .home .sky img { left: calc((100cqw - var(--w)) * 0.75); } }
+  /* 銀河の腕が文章の後ろに来る幅では、文章の下だけ暗くする */
+  @media (min-width: 60.01rem) and (max-width: 80rem) { .who::before { content: ''; position: absolute; z-index: -1; inset: 8rem -5rem -3rem -4rem; background: radial-gradient(closest-side, rgb(6 7 18 / 0.88) 45%, transparent); } }
+  /* 幅が足りない画面では、銀河を上、文章を下に分ける */
+  @media (max-width: 60rem) {
+    .home .sky { --fade: 0.04; --lens-x: 0.74; --lens-y: 0.6; }
+    .home .sky img { --w: 168cqw; left: -52cqw; top: 3.25rem; -webkit-mask-image: linear-gradient(#000 96%, transparent); mask-image: linear-gradient(#000 96%, transparent); }
+    .who { padding: 107vw var(--gutter) 0; max-width: 44rem; }
+    .lens { width: 11rem; height: 11rem; }
+  }
+  @media (max-width: 48rem) { .home .site-head .name { display: none; } } /* すぐ下に大きな名前があるので省く */
+  @media (max-width: 34rem) {
+    .home .sky { --fade: 0.12; --lens-x: 0.41; --lens-y: 0.295; }
+    .home .sky img { --w: 118cqw; left: -9cqw; top: 3.5rem; -webkit-mask-image: linear-gradient(#000 88%, transparent); mask-image: linear-gradient(#000 88%, transparent); }
+    .home .photo { background: none; }
+    .who { padding-top: calc(168vw - 2.5rem); }
+    .lens { width: 8.5rem; height: 8.5rem; }
+  }
+</style>

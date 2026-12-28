@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import { getResearch } from '../data/research';
+const items = await getResearch();
+---
+<ul class="list">
+  {items.map((r) => (
+    <li data-row>
+      <div class="thumb night">{r.data.thumb && <Image src={r.data.thumb} alt="" widths={[272, 544]} sizes="(max-width: 40rem) 100vw, 17rem" />}</div>
+      <div>
+        <h3><a href={`/research/${r.id}/`}>{r.data.title}</a></h3>
+        <p>{r.data.summary}</p>
+        <p class="soft">{r.data.facility}</p>
+      </div>
+    </li>
+  ))}
+</ul>
+<style>
+  .list { list-style: none; margin: 0; padding: 0; }
+  li + li { border-top: 1px solid var(--line); }
+  li { position: relative; display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 36rem); gap: 0.75rem 2rem; align-items: center; padding: 1.5rem 0; }
+  li:first-child { padding-top: 0.5rem; }
+  .thumb, .thumb :global(img) { display: block; width: 100%; height: 10.5rem; object-fit: cover; }
+  .thumb { border-radius: 4px; overflow: hidden; }
+  h3 { font-size: 1.625rem; margin-bottom: 0.4rem; }
+  .soft { font-size: 1.0625rem; }
+  h3 a { text-decoration: none; }
+  h3 a::after { content: ''; position: absolute; inset: 0; } /* 行のどこを押しても開く */
+  li:hover h3 a { text-decoration: underline; text-decoration-thickness: 2px; }
+  p { margin: 0 0 0.25rem; }
+  @media (max-width: 40rem) { li { grid-template-columns: minmax(0, 1fr); } }
+</style>

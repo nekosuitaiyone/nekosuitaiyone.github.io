@@ -1,0 +1,58 @@
+---
+import '../styles/global.css';
+import { site, nav } from '../data/site';
+import Sky from '../components/Sky.astro';
+import Header from '../components/Header.astro';
+import f400 from '../assets/fonts/made/latin-400.woff2?url';
+import f700 from '../assets/fonts/made/latin-700.woff2?url';
+interface Props { title?: string; description?: string; lang?: string; home?: boolean; heading?: string; intro?: string }
+const { title, description = site.description, lang = 'en', home = false, heading, intro } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : site.name;
+const path = Astro.url.pathname;
+// 個別ページだけに、1つ上の一覧へ戻るリンクを出す。ブラウザの「戻る」とは別で、行き先はいつも同じ
+const up = path.split('/').filter(Boolean).length > 1 ? nav.find((n) => path.startsWith(n.href)) : undefined;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {[f400, f700].map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
+  </head>
+  <body class={home ? 'home' : undefined}>
+    {home ? (
+      <div class="scene" data-scene>
+        <Sky />
+        <Header />
+        <button type="button" class="lens" aria-label="Lens. Drag it over the galaxy, or move it with the arrow keys."><canvas aria-hidden="true"></canvas><span>Drag the lens</span></button>
+        <main><slot /></main>
+        <footer class="site-foot" lang="en">
+          <span>The galaxy is an illustration, not an observation.</span>
+          <a href={site.github}>GitHub</a>
+        </footer>
+      </div>
+    ) : (
+      <>
+        <div class="scene band">
+          <img class="strip" src="/band-1440.webp" srcset="/band-960.webp 960w, /band-1440.webp 1440w, /band-2160.webp 2160w" sizes="max(100vw, 70rem)" width="2880" height="720" alt="" fetchpriority="high" />
+          <Header />
+          {heading && <div class="masthead" lang="en"><h1>{heading}</h1>{intro && <p>{intro}</p>}</div>}
+        </div>
+        <main>
+          {up && <p class="up" lang="en"><a href={up.href}><svg viewBox="0 0 20 14" width="20" height="14" aria-hidden="true"><path d="M7.5 1.2C5.6 3.4 3.7 5.3 1.6 6.9c2.2 1.5 4.2 3.4 6 5.7M2 7c5.200-.5 10.800-.4 16.600.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>All {up.label.toLowerCase()}</a></p>}
+          <slot />
+        </main>
+        <footer class="site-foot" lang="en">
+          <span>{site.name}</span>
+          <a href={site.github}>GitHub</a>
+        </footer>
+      </>
+    )}
+  </body>
+</html>

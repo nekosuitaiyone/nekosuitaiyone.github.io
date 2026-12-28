@@ -1,0 +1,12 @@
+---
+// トップの銀河。ただの画像なので、スクリプトを待たずに出る。手書きの書き込みは別のSVGを重ねる
+const set = (name: string, widths: number[]) => widths.map((w) => `/galaxy-${name}-${w}.webp ${w}w`).join(', ');
+const tall = '(max-width: 34rem)';
+---
+<div class="sky">
+  <picture>
+    <source media={tall} srcset={set('tall', [640, 960, 1440])} sizes="118vw" width="1500" height="4000" />
+    <img class="photo" src="/galaxy-wide-1440.webp" srcset={set('wide', [960, 1440, 2160, 2880])} sizes="(max-width: 60rem) 168vw, max(100vw, 160vh, 91.2rem)" width="2880" height="1800" fetchpriority="high" alt="Illustration of a spiral galaxy. A handwritten note asks “what do you want to know?”. Another note marks a faint arc where a small galaxy fell in." />
+  </picture>
+  <picture><source media={tall} srcset="/ink-tall.svg" width="1500" height="4000" /><img class="ink" src="/ink-wide.svg" width="2880" height="1800" alt="" /></picture>
+</div>
