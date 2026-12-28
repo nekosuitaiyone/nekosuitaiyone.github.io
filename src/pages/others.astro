@@ -23,12 +23,15 @@ const items = await getEntriesWithBody('others');
   .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); gap: 1.5rem clamp(2rem, 4vw, 4rem); align-items: start; padding-top: 1.25rem; }
   .prose > :global(:first-child) { margin-top: 0; }
   .prose :global(ul) { padding-inline-start: 1.25rem; }
-  /* ### の小見出し（作曲家など）があるときは、小見出しを左、中身を右に並べる */
-  .prose:has(> :global(h3)) { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 0 2rem; align-items: baseline; max-width: 56rem; }
-  .prose > :global(h3) { grid-column: 1; margin: 0; font-size: 1.3125rem; }
-  .prose:has(> :global(h3)) > :global(:not(h3)) { grid-column: 2; margin: 0 0 1rem; }
-  .prose:has(> :global(h3)) > :global(ul) { list-style: none; padding: 0; }
-  .prose:has(> :global(h3)) :global(a) { white-space: nowrap; }
+  /* ### は話題の中の小さな見出し。#### （作曲家など）があるときは、それを左、その中身を右に並べる */
+  .prose > :global(h3) { margin: 1.75rem 0 0.6rem; font-size: 1.375rem; }
+  .prose:has(> :global(h4)) { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 0 1.5rem; align-items: baseline; max-width: 56rem; }
+  .prose:has(> :global(h4)) > :global(*) { grid-column: 1 / -1; margin-bottom: 0; }
+  .prose:has(> :global(h4)) > :global(h3) { margin-bottom: 0.6rem; }
+  .prose > :global(h4) { margin: 0; font-size: inherit; font-weight: 400; color: var(--ink-soft); }
+  .prose:has(> :global(h4)) > :global(h4) { grid-column: 1; }
+  .prose > :global(h4 ~ :not(h3, h4)) { grid-column: 2; margin: 0 0 0.4rem; padding: 0; list-style: none; }
+  .prose > :global(h4 ~ ul a) { white-space: nowrap; }
   /* 外のサイトへのリンクには、小さな矢印を付ける */
   .prose :global(a[href^='http'])::after { content: ''; display: inline-block; width: 0.6em; height: 0.6em; margin-inline-start: 0.3em; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 10 10 2M4 2h6v6' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E") center / contain no-repeat; }
   .photos img { display: block; width: auto; max-width: 100%; height: auto; max-height: 26rem; border-radius: 4px; }
@@ -37,5 +40,9 @@ const items = await getEntriesWithBody('others');
   .many .photos { display: flex; flex-wrap: wrap; gap: 1rem; }
   .many .photos img { height: 18rem; }
   @media (max-width: 56.25rem) { .row { grid-template-columns: minmax(0, 1fr); } }
-  @media (max-width: 40rem) { .prose:has(> :global(h3)) { grid-template-columns: minmax(0, 1fr); } .prose:has(> :global(h3)) > :global(:not(h3)) { grid-column: 1; } .many .photos img { height: auto; } }
+  @media (max-width: 40rem) {
+    .many .photos img { height: auto; }
+    .prose:has(> :global(h4)) { grid-template-columns: minmax(0, 1fr); }
+    .prose > :global(h4 ~ :not(h3, h4)) { grid-column: 1; }
+  }
 </style>
