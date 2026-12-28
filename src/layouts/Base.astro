@@ -5,10 +5,31 @@ import Sky from '../components/Sky.astro';
 import Header from '../components/Header.astro';
 import f400 from '../assets/fonts/made/latin-400.woff2?url';
 import f700 from '../assets/fonts/made/latin-700.woff2?url';
-interface Props { title?: string; description?: string; lang?: string; home?: boolean; heading?: string; intro?: string }
-const { title, description = site.description, lang = 'en', home = false, heading, intro } = Astro.props;
-const fullTitle = title ? `${title} | ${site.name}` : site.name;
+interface Props { title?: string; description?: string; lang?: string; home?: boolean; article?: boolean; heading?: string; intro?: string }
+const { title, description = site.description, lang = 'en', home = false, article = false, heading, intro } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : site.title;
 const path = Astro.url.pathname;
+const url = new URL(path, Astro.site).href;
+const root = new URL('/', Astro.site).href;
+// 検索エンジンに、誰のサイトかを伝える情報（schema.org）。トップだけに入れる
+const about = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', '@id': `${root}#site`, url: root, name: site.name, alternateName: site.nameJa, inLanguage: 'en' },
+    {
+      '@type': 'ProfilePage', url: root, isPartOf: { '@id': `${root}#site` },
+      mainEntity: {
+        '@type': 'Person', '@id': `${root}#me`, url: root,
+        name: site.name, alternateName: [site.nameJa, site.nameJa.replace(' ', '')],
+        description: site.description,
+        affiliation: { '@type': 'CollegeOrUniversity', name: 'SOKENDAI (The Graduate University for Advanced Studies)', alternateName: '総合研究大学院大学', url: 'https://www.soken.ac.jp/' },
+        alumniOf: { '@type': 'CollegeOrUniversity', name: 'Shizuoka University', alternateName: '静岡大学' },
+        knowsAbout: ['Astronomy', 'Galaxy formation and evolution', 'Globular clusters', 'NGC 288', 'NGC 1068', 'Dense molecular gas'],
+        sameAs: [site.github, site.orcid],
+      },
+    },
+  ],
+};
 // 個別ページだけに、1つ上の一覧へ戻るリンクを出す。ブラウザの「戻る」とは別で、行き先はいつも同じ
 const up = path.split('/').filter(Boolean).length > 1 ? nav.find((n) => path.startsWith(n.href)) : undefined;
 ---
@@ -21,7 +42,17 @@ const up = path.split('/').filter(Boolean).length > 1 ? nav.find((n) => path.sta
     <meta name="description" content={description} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <link rel="canonical" href={new URL(path, Astro.site)} />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:url" content={url} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:image" content={`${root}og.jpg`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {site.googleVerification && <meta name="google-site-verification" content={site.googleVerification} />}
+    <link rel="canonical" href={url} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {home && <script is:inline type="application/ld+json" set:html={JSON.stringify(about).replaceAll('<', '\\u003c')} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {[f400, f700].map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
   </head>

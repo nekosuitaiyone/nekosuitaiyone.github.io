@@ -9,9 +9,9 @@ export async function getStaticPaths() {
 }
 const { item, next } = Astro.props;
 const { Content } = await render(item);
-const { title, summary, facility, figure } = item.data;
+const { title, searchTitle, summary, facility, figure } = item.data;
 ---
-<Base title={title} description={summary}>
+<Base title={searchTitle ?? title} description={summary} article>
   <article class:list={['topic', { solo: !figure }]}>
     <div class="text">
       <header class="title"><h1>{title}</h1><p>{facility}</p></header>

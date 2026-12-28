@@ -8,8 +8,10 @@ export async function getStaticPaths() {
 }
 const { item } = Astro.props;
 const { Content } = await render(item);
+// 検索結果に出る説明。本文の最初の段落から、リンクなどの記号を除いて使う
+const first = (item.body ?? '').trim().split(/\n\s*\n/)[0].replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/<[^>]+>|[*_`#]/g, '').replace(/\s+/g, ' ').trim();
 ---
-<Base title={item.data.title} description={item.data.title}>
+<Base title={item.data.title} description={first || item.data.title} article>
   <article class="page">
     <header class="title"><h1>{item.data.title}</h1><p><Dated date={item.data.date} /></p></header>
     <div class="prose"><Content /></div>

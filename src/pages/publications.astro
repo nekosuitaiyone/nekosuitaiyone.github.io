@@ -4,7 +4,7 @@ import { getEntries } from '../data/entries';
 const all = (await getEntries('publications')).map((p) => p.data);
 const inPrep = all.filter((p) => p.inPrep), papers = all.filter((p) => !p.inPrep);
 ---
-<Base title="Publications" heading="Publications" description="Papers by Takuma Ishimoto.">
+<Base title="Publications" heading="Publications" description="Papers by Takuma Ishimoto (SOKENDAI) on dense molecular gas in the nearby Seyfert galaxy NGC 1068.">
   <div class="page">
     {all.length > 0 && <section class="sec">
       <h2>Papers</h2>

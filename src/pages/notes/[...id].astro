@@ -9,7 +9,7 @@ const { note } = Astro.props;
 const { Content } = await render(note);
 const { title, summary, date, tags, lang } = note.data;
 ---
-<Base title={title} description={summary ?? title} lang={lang}>
+<Base title={title} description={summary ?? title} lang={lang} article>
   <article class="page">
     <header class="title"><h1>{title}</h1><p lang="en"><time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>{tags.length > 0 && <span class="tags">{tags.join(', ')}</span>}</p></header>
     <div class="prose" lang={lang}><Content /></div>

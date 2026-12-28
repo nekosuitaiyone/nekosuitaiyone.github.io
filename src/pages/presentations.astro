@@ -5,7 +5,7 @@ import { getEntries } from '../data/entries';
 const presentations = (await getEntries('presentations')).map((p) => p.data);
 const years = [...new Set(presentations.map((p) => p.date.slice(0, 4)))];
 ---
-<Base title="Presentations" heading="Presentations" description="Talks and posters by Takuma Ishimoto.">
+<Base title="Presentations" heading="Presentations" description="Talks and posters by Takuma Ishimoto (SOKENDAI), including ALMA observations of N₂H⁺ and HCN in NGC 1068.">
   <div class="page">
     {years.map((y) => (
       <section class="sec">

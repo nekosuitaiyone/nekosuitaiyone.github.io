@@ -25,6 +25,7 @@ const research = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/research' }),
   schema: ({ image }) => z.object({
     title: z.string(),
+    searchTitle: z.string().optional(), // 検索結果とタブに出る題名。省くと title と同じ
     summary: z.string(),
     facility: z.string(),
     order: z.number(),

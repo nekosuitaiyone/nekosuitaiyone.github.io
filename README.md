@@ -18,6 +18,8 @@ npm run dev    # 確認用のサーバーを起動する。保存するとすぐ
 | 直したいもの | ファイル |
 |---|---|
 | 名前、フッターの GitHub、CV の PDF | `src/data/site.ts` |
+| 検索結果に出るトップの題名と説明、Google Search Console の確認コード | `src/data/site.ts` の `title`、`description`、`googleVerification` |
+| SNS などでリンクを貼ったときの画像 | `public/og.jpg`（1200×630） |
 | トップの自己紹介 | `src/pages/index.astro` |
 | News | `src/content/news/` に `.md` を足す。1ファイルが1ページになる（書き方は下） |
 | 研究 | `src/content/research/` に `.md` を足す。`thumb` に書いた画像が一覧に出る |

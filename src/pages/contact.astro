@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import { getEntriesWithBody } from '../data/entries';
 const items = await getEntriesWithBody('contact');
 ---
-<Base title="Contact" heading="Contact" description="How to reach Takuma Ishimoto.">
+<Base title="Contact" heading="Contact" description="How to reach Takuma Ishimoto at SOKENDAI: email, GitHub and ORCID.">
   <div class="page">
     <ul class="plain entries">
       {items.map((c) => <li><p class="when">{c.title}</p><div class="what"><c.Content /></div></li>)}

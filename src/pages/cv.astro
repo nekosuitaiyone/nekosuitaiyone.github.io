@@ -8,7 +8,7 @@ const sections = ([['education', 'Education'], ['experience', 'Research experien
   .map(([key, name]) => ({ key, name, list: all.filter((e) => e.section === key) }))
   .filter((s) => s.list.length > 0);
 ---
-<Base title="CV" heading="CV" description="Curriculum vitae of Takuma Ishimoto.">
+<Base title="CV" heading="CV" description="Curriculum vitae of Takuma Ishimoto, master’s student in astronomy at SOKENDAI: education, research experience, skills and outreach.">
   <div class="page">
     {site.cv && <p><a class="button" href={site.cv}>Download the PDF</a></p>}
     {sections.map(({ key, name, list }) => (
