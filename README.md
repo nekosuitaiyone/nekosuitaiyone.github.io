@@ -1,6 +1,6 @@
 # 個人ホームページ
 
-[Astro](https://astro.build/) で作った個人サイトです。`main` に push すると、GitHub Actions が HTML を作って GitHub Pages に公開します。
+[Astro](https://astro.build/) で作った[個人サイト](https://nekosuitaiyone.github.io/)です。`main` に push すると、GitHub Actions が HTML を作って GitHub Pages に公開します。
 
 ## 手元で見る
 
