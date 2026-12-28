@@ -1,6 +1,6 @@
 ---
 title: Camera
-order: 3
+order: 4
 photos:
   - src: ./sample-1.png
     alt: Sample image. A real photo will go here.

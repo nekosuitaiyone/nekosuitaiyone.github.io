@@ -1,6 +1,6 @@
 ---
 title: Arranging
-order: 2
+order: 3
 ---
 
 - Pop music arranged for orchestra
