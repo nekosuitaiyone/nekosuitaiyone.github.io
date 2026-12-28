@@ -94,4 +94,17 @@ const tools = defineCollection({
   schema: z.object({ title: z.string(), url: z.string(), source: z.url().optional(), order, draft }),
 });
 
-export const collections = { news, notes, research, publications, presentations, cv, contact, tools };
+// 趣味や自分のこと。話題1つにつき1ファイル。title が見出し、本文がその下に出る
+const others = defineCollection({
+  loader: files('others'),
+  schema: ({ image }) => z.object({
+    title: z.string(),
+    photo: image().optional(), // 同じフォルダに置いて ./名前.jpg と書く
+    alt: z.string().default(''), // 写真に何が写っているか。画面を見られない人のための説明
+    lang: z.enum(['ja', 'en']).default('en'),
+    order,
+    draft,
+  }),
+});
+
+export const collections = { news, notes, research, publications, presentations, cv, contact, tools, others };

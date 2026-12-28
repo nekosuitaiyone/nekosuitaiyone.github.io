@@ -1,6 +1,6 @@
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 
-type Name = 'publications' | 'presentations' | 'cv' | 'contact' | 'tools';
+type Name = 'publications' | 'presentations' | 'cv' | 'contact' | 'tools' | 'others';
 type Sortable = { date?: string; order?: number };
 
 // order の小さい順、同じなら新しい順。draft: true のものは手元の確認画面だけに出る
@@ -13,6 +13,6 @@ export async function getEntries<N extends Name>(name: N): Promise<CollectionEnt
 }
 
 // 本文も使うページ用。<e.Content /> で本文が出る
-export async function getEntriesWithBody<N extends 'cv' | 'contact' | 'tools'>(name: N) {
+export async function getEntriesWithBody<N extends 'cv' | 'contact' | 'tools' | 'others'>(name: N) {
   return Promise.all((await getEntries(name)).map(async (e) => ({ ...e.data as CollectionEntry<N>['data'], Content: (await render(e)).Content })));
 }

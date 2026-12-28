@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { getEntriesWithBody } from '../data/entries';
+const items = await getEntriesWithBody('others');
+---
+<Base title="Others" heading="Others" intro="A little about me outside of research." description="Hobbies and other things about Takuma Ishimoto.">
+  <div class="page">
+    {items.map((o) => (
+      <section class="sec" lang={o.lang}>
+        <h2>{o.title}</h2>
+        <div class="row">
+          <div class="prose" lang={o.lang}><o.Content /></div>
+          {o.photo && <Image src={o.photo} alt={o.alt} widths={[480, 960]} sizes="(max-width: 56.25rem) 100vw, 30rem" />}
+        </div>
+      </section>
+    ))}
+  </div>
+</Base>
+<style>
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); gap: 1.5rem clamp(2rem, 4vw, 4rem); align-items: start; padding-top: 1.25rem; }
+  .row > img { display: block; width: auto; max-width: 100%; height: auto; max-height: 26rem; border-radius: 4px; }
+  @media (max-width: 56.25rem) { .row { grid-template-columns: minmax(0, 1fr); } }
+</style>

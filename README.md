@@ -25,6 +25,7 @@ npm run dev    # 確認用のサーバーを起動する。保存するとすぐ
 | 発表 | `src/content/presentations/` に `.md` を足す |
 | 学歴、経歴、助成金、スキル、所属学会 | `src/content/cv/` に `.md` を足す |
 | 連絡先 | `src/content/contact/` に `.md` を足す |
+| 趣味や自分のこと（Others） | `src/content/others/` に `.md` を足す |
 | 備忘録 | `src/content/notes/` に `.md` を足す。タグと検索での絞り込みは自動で付く |
 | 自作サイトの一覧（Notes の横） | `src/content/tools/` に `.md` を足す |
 | 自作の HTML ページ | `public/` にフォルダごと入れる |
@@ -102,6 +103,21 @@ order: 3
 
 [name@example.com](mailto:name@example.com)
 ```
+
+### 趣味や自分のこと `src/content/others/`
+
+```md
+---
+title: Coffee
+photo: ./coffee.jpg
+alt: A cup of coffee on my desk
+order: 1
+---
+
+ここに文章を書きます。
+```
+
+`photo` は省けます。写真は同じフォルダに置きます。日本語で書くときは `lang: ja` を足します。スマホの写真には撮影場所が記録されていることがあり、GitHub に push した元の写真からは誰でも読めます。位置情報を消してから置きます。
 
 ### News `src/content/news/`
 
