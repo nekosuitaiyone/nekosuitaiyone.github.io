@@ -1,6 +1,6 @@
 ---
 section: education
-title: Master’s student in astronomy
+title: Master's student in astronomy
 date: 2026-04
 period: April 2026 to present
 ---
