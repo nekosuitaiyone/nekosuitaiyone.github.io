@@ -4,7 +4,7 @@ export const site = {
   nameJa: '石本 匠眞',
   title: 'Takuma Ishimoto (石本 匠眞)', // トップページの題名
   description:
-    'Takuma Ishimoto (石本 匠眞) is a master's student in astronomy at SOKENDAI, Japan. Research on galaxy formation and evolution: the globular cluster NGC 288 with Subaru, and dense gas in NGC 1068 with ALMA.',
+    'Takuma Ishimoto (石本 匠眞) is a master’s student in astronomy at SOKENDAI, Japan. Research on galaxy formation and evolution: the globular cluster NGC 288 with Subaru, and dense gas in NGC 1068 with ALMA.',
   github: 'https://github.com/nekosuitaiyone',
   orcid: 'https://orcid.org/0009-0008-4643-3932',
   googleVerification: 'zx8FmELHFOr5dP8mVK4KaOMzB532UnLRSpD3hocyhaQ', // Google Search Console の確認コード。content="…" の中身だけを入れる
